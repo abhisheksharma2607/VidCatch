@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "VidCatch",
+  "version": "2.0.0",
+  "description": "Detects videos playing on any page and lets you download them (direct files, HLS streams, or record the player).",
+  "permissions": ["webRequest", "downloads", "storage", "declarativeNetRequest", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "VidCatch",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
